@@ -9,14 +9,69 @@
 </head>
 
 <body>
+    
+    <div id="modalProducto" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 id="modalTitulo">Editar producto</h2>
+    
+            <form id="formProducto">
+                <input type="hidden" id="productoId">
+    
+                <label>
+                    Título
+                    <input type="text" id="productoTitulo" required>
+                </label>
+    
+                <label>
+                    Precio
+                    <input type="number" id="productoPrecio" required min="1">
+                </label>
+    
+                <div class="modal-actions">
+                    <button type="submit" class="button_ver_prdcts">
+                        Guardar
+                    </button>
+    
+                    <button type="button" class="button-limpiar" id="btnCancelar">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+        </div>
+
     <main>
         <h1 class="titulo-cafeteria-api">Listado de productos</h1>
 
         <div class="search-container">
-            <input type="text" id="busqueda" placeholder="Buscar producto... (ej: phone, laptop, coffee, macbook, headphones)"
+            <input type="text" id="busqueda" placeholder="Buscar producto... (ej: laptop, coffee, macbook, etc.)"
                 class="search-input">
             <button id="btnBuscar" class="button_ver_prdcts">Buscar</button>
-            <button id="btnLimpiar" class="button-limpiar">Limpiar</button>  </div>
+            <button id="btnLimpiar" class="button-limpiar">Limpiar</button>
+            <button id="btnAgregar" class="button_ver_prdcts">+ Agregar</button> 
+        </div>
+
+        <div class="category-container">
+            <select id="filtroCategoria" class="category-select">
+                <option value="">Todas las categorías</option>
+            </select>
+        </div>
+
+        <div class="sort-container">
+        
+            <select id="ordenCampo" class="category-select">
+                <option value="">Ordenar por...</option>
+                <option value="title">Nombre</option>
+                <option value="price">Precio</option>
+            </select>
+        
+            <select id="ordenTipo" class="category-select">
+                <option value="asc">Ascendente</option>
+                <option value="desc">Descendente</option>
+            </select>
+        
+        </div>        
+
         <div id="contenedor-productos"></div>
 
         <div id="paginacion" class="paginacion">
